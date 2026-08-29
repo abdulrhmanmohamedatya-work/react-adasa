@@ -12,7 +12,7 @@ const route = createBrowserRouter([{
         { index: true, path: '/', element: <Home /> },
         { path: '/Home', element: <Home /> },
         { path: '/blog', element: <Blog /> },
-        { path: '/blog/:id', element: <Details /> },
+        { path: '/blog/:slug', element: <Details /> },
         { path: '/about', element: <About /> },
     ]
 }, { path: '*', element: <NotFound /> }

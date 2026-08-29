@@ -45,29 +45,40 @@ const NavbarLinks = ({ tabs }: NavbarTabsProps) => {
     const activePath = location.pathname;
 
     const isActive = (path: string) => {
-        if (path === "/home" && (activePath === "/" || activePath === "/home")) return true;
-        return activePath.includes(path) && path !== "/home" || (path === "/home" && activePath === "/");
+        if (path === "/home") {
+            return activePath === "/" || activePath === "/home";
+        }
+
+        return activePath === path || activePath.startsWith(`${path}/`);
     };
 
     return (
-        <nav className="flex items-center gap-1 bg-secondary/30 p-1.5 rounded-full backdrop-blur-sm border border-border/50">
+        <nav className="flex items-center gap-1 rounded-full border border-border/50 bg-secondary/30 p-1.5 backdrop-blur-sm">
             {tabs.map((tab) => {
                 const active = isActive(tab.path);
+
                 return (
-                    <Link key={tab.value} to={tab.path} className={cn("relative px-5 py-2 rounded-full text-sm font-medium transition-colors duration-300 z-10", active ? "text-primary-foreground" : "text-muted-foreground hover:text-primary")}>
+                    <Link
+                        key={tab.value}
+                        to={tab.path}
+                        className={cn(
+                            "relative overflow-hidden rounded-full px-5 py-2 text-sm font-medium transition-colors duration-300",
+                            active ? "text-primary-foreground" : "text-muted-foreground hover:text-primary"
+                        )}
+                    >
                         {active && (
-                            <motion.div
+                            <motion.span
                                 layoutId="active-pill"
-                                className="absolute inset-0 bg-primary rounded-full -z-10 shadow-md"
-                                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                                className="absolute inset-0 rounded-full bg-primary shadow-md"
+                                transition={{ type: "spring", stiffness: 320, damping: 28 }}
                             />
                         )}
-                        {tab.label}
+                        <span className="relative z-10">{tab.label}</span>
                     </Link>
                 );
             })}
         </nav>
-    )
+    );
 };
 
 const NavbarTheme = () => {
